@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chester Tan — Curriculum Vitae</title>
+  <script src="./assets/js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f3f8fc;
+      --paper: #ffffff;
+      --ink: #0f1d2c;
+      --ink-soft: #33485c;
+      --ink-muted: #587086;
+      --sea: #0b4f71;
+      --sea-deep: #073852;
+      --sky: #2b9bd7;
+      --sky-light: #7cc9f2;
+      --sky-rule: #d5e8f6;
+      --sky-wash: #eff7fd;
+      --link-color: #0b4f71;
+      --link-hover: #2b9bd7;
+      --link-underline: rgba(43, 155, 215, 0.42);
+      --web-link-underline: rgba(43, 155, 215, 0.5);
+      --sheet-shadow: rgba(11, 79, 113, 0.07);
+      --bar-shadow: rgba(11, 79, 113, 0.05);
+      --btn-bg: #0b4f71;
+      --btn-bg-hover: #073852;
+      --btn-fg: #ffffff;
+      --motif-soft: #bae0f7;
+      --motif-light: #7cc9f2;
+      --motif-mid: #2b9bd7;
+      --motif-deep: #0b4f71;
+      --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #121212;
+      --paper: #181818;
+      --ink: #eaeaea;
+      --ink-soft: #cfd4d8;
+      --ink-muted: #939ca3;
+      --sea: #b5e853;
+      --sea-deep: #c7f26d;
+      --sky: #63c0f5;
+      --sky-light: #7fb86c;
+      --sky-rule: #2d382c;
+      --sky-wash: #1f271e;
+      --link-color: #63c0f5;
+      --link-hover: #90d5fa;
+      --link-underline: rgba(99, 192, 245, 0.42);
+      --web-link-underline: rgba(99, 192, 245, 0.55);
+      --sheet-shadow: rgba(0, 0, 0, 0.45);
+      --bar-shadow: rgba(0, 0, 0, 0.35);
+      --btn-bg: #b5e853;
+      --btn-bg-hover: #c7f26d;
+      --btn-fg: #151515;
+      --motif-soft: #3a4f34;
+      --motif-light: #6b9952;
+      --motif-mid: #63c0f5;
+      --motif-deep: #b5e853;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 8.75pt;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      border-bottom: 0.55pt solid var(--link-underline);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      border-bottom-color: var(--link-hover);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 7.95pt;
+      color: var(--sea-deep);
+    }
+
+    .nw {
+      white-space: nowrap;
+    }
+
+    /* Browser-only top utility bar (hidden on print) */
+    .web-bar {
+      max-width: 210mm;
+      margin: 18px auto 12px;
+      padding: 10px 16px;
+      background: var(--paper);
+      border: 1px solid var(--sky-rule);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 9pt;
+      color: var(--ink-muted);
+      box-shadow: 0 2px 10px var(--bar-shadow);
+    }
+
+    .web-bar a {
+      border-bottom: none;
+      font-weight: 500;
+    }
+
+    .web-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 5px;
+      border: 1px solid var(--sky-rule);
+      background: var(--bg-canvas);
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 7.75pt;
+      line-height: 1.3;
+      padding: 3px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
+    }
+
+    .theme-btn.is-active {
+      background: var(--paper);
+      color: var(--sea);
+      box-shadow: 0 1px 2px var(--bar-shadow);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 1px solid var(--sky);
+      outline-offset: 1px;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 5px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 8.5pt;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-pdf:hover {
+      background: var(--btn-bg-hover);
+      color: var(--btn-fg);
+    }
+
+    /* Main A4 sheet */
+    .sheet {
+      width: 210mm;
+      margin: 0 auto 28px;
+      padding: 12.5mm 14.5mm 12mm;
+      background: var(--paper);
+      border: 1px solid var(--sky-rule);
+      box-shadow: 0 10px 32px var(--sheet-shadow);
+    }
+
+    /* Header (static flow so PDF text streams start with name and contact bar) */
+    .cv-header {
+      padding-bottom: 0;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .identity {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .identity h1 {
+      margin: 0;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+      color: var(--sea-deep);
+    }
+
+    .subtitle {
+      margin: 4pt 0 6.5pt;
+      font-size: 9.2pt;
+      font-weight: 500;
+      color: var(--sea);
+      letter-spacing: -0.005em;
+    }
+
+    /* Separated contact metadata: emails (plain) vs. web link (underlined) */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4pt 10pt;
+      padding-bottom: 8.5pt;
+    }
+
+    .contact-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2pt 5.5pt;
+    }
+
+    .contact-label {
+      font-family: var(--font-sans);
+      font-size: 6.75pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: 7.6pt;
+      color: var(--ink-soft);
+      border-bottom: none;
+      white-space: nowrap;
+    }
+
+    .contact-email:hover {
+      color: var(--sea);
+      border-bottom: none;
+    }
+
+    .contact-web {
+      font-family: var(--font-mono);
+      font-size: 7.6pt;
+      color: var(--link-color);
+      border-bottom: 0.6pt solid var(--web-link-underline);
+      white-space: nowrap;
+    }
+
+    .contact-sep {
+      color: var(--sky-light);
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      user-select: none;
+    }
+
+    .contact-divider {
+      display: inline-block;
+      width: 0.75pt;
+      height: 8.5pt;
+      background: var(--sky-rule);
+      align-self: center;
+    }
+
+    .motif {
+      flex-shrink: 0;
+      margin-top: 1pt;
+      opacity: 0.92;
+    }
+
+    .header-rule {
+      height: 1.4pt;
+      background: linear-gradient(90deg, var(--sea) 0%, var(--sky) 56%, var(--sky-rule) 100%);
+    }
+
+    /* Profile summary */
+    .profile {
+      margin: 9pt 0 2pt;
+      font-size: 8.8pt;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 12pt;
+    }
+
+    h2 {
+      margin: 0 0 6pt;
+      display: flex;
+      align-items: center;
+      gap: 6.5pt;
+      font-size: 8.1pt;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--sea);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4.5pt;
+      height: 4.5pt;
+      border-radius: 50%;
+      background: var(--sky);
+      flex-shrink: 0;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 0.7pt;
+      background: var(--sky-rule);
+    }
+
+    /* Entries — right-aligned dates aligned cleanly with right-aligned venue tags */
+    .entry {
+      margin-bottom: 8.4pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 9.15pt;
+      color: var(--ink);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--sea);
+    }
+
+    .entry-meta {
+      flex-shrink: 0;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 8.15pt;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .entry-sub {
+      margin: 1.2pt 0 2.5pt;
+      font-size: 8.35pt;
+      color: var(--ink-muted);
+    }
+
+    .entry-body {
+      margin: 3pt 0 0;
+      font-size: 8.4pt;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
+    ul.clean-list {
+      margin: 3pt 0 0;
+      padding-left: 11.5pt;
+      color: var(--ink-soft);
+      font-size: 8.45pt;
+      line-height: 1.39;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 2.2pt;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.clean-list li::marker {
+      color: var(--sky);
+    }
+
+    /* Publications */
+    .pub {
+      margin-bottom: 10pt;
+      padding-left: 9pt;
+      border-left: 1.5pt solid var(--sky-rule);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pub:last-of-type {
+      margin-bottom: 5pt;
+    }
+
+    .pub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      font-size: 9.2pt;
+      color: var(--ink);
+    }
+
+    .venue-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 7.25pt;
+      font-weight: 500;
+      color: var(--sea);
+      background: var(--sky-wash);
+      border: 0.55pt solid var(--sky-rule);
+      border-radius: 3pt;
+      padding: 0.6pt 5pt;
+      white-space: nowrap;
+    }
+
+    .pub-authors {
+      margin: 1.4pt 0 1pt;
+      font-size: 8.4pt;
+      color: var(--ink-muted);
+    }
+
+    .pub-authors strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .pub-venue-line {
+      font-size: 8.3pt;
+      color: var(--ink-muted);
+      margin-bottom: 2.5pt;
+    }
+
+    .pub-links {
+      font-family: var(--font-mono);
+      font-size: 7.35pt;
+      margin-left: 3.5pt;
+      white-space: nowrap;
+    }
+
+    .pub-summary {
+      margin: 2pt 0 0;
+      font-size: 8.55pt;
+      color: var(--ink-soft);
+    }
+
+    .pub-role {
+      margin: 2.5pt 0 0;
+      font-size: 8.45pt;
+      color: var(--ink);
+    }
+
+    .role-label {
+      font-weight: 600;
+      color: var(--sea);
+    }
+
+    .footnote {
+      margin: 3pt 0 0;
+      font-size: 7.5pt;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Compact talks list — flush-left descriptions, right-aligned dates matching all other sections */
+    .talk-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .talk-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      padding: 1.75pt 0;
+      font-size: 8.2pt;
+      line-height: 1.36;
+      color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .talk-desc {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .talk-date {
+      flex-shrink: 0;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 8.15pt;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .talk-desc strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A4;
+      margin: 12.5mm 14.5mm 12mm;
+    }
+
+    @media print {
+      :root,
+      html[data-theme="dark"],
+      html[data-theme="light"] {
+        --bg-canvas: #ffffff;
+        --paper: #ffffff;
+        --ink: #0f1d2c;
+        --ink-soft: #33485c;
+        --ink-muted: #587086;
+        --sea: #0b4f71;
+        --sea-deep: #073852;
+        --sky: #2b9bd7;
+        --sky-light: #7cc9f2;
+        --sky-rule: #d5e8f6;
+        --sky-wash: #eff7fd;
+        --link-color: #0b4f71;
+        --link-hover: #2b9bd7;
+        --link-underline: rgba(43, 155, 215, 0.28);
+        --web-link-underline: rgba(43, 155, 215, 0.28);
+        --motif-soft: #bae0f7;
+        --motif-light: #7cc9f2;
+        --motif-mid: #2b9bd7;
+        --motif-deep: #0b4f71;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: var(--paper);
+      }
+
+      .web-bar {
+        display: none !important;
+      }
+
+      .sheet {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .print-page-start {
+        break-before: page;
+        page-break-before: always;
+        margin-top: 0;
+      }
+
+      a {
+        border-bottom-color: rgba(43, 155, 215, 0.28);
+      }
+
+      .contact-email {
+        border-bottom: none;
+      }
+
+      * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .web-bar, .sheet {
+        width: auto;
+        margin: 10px;
+      }
+
+      .sheet {
+        padding: 20px 18px;
+      }
+
+      .entry-head, .pub-top {
+        flex-direction: column;
+        gap: 2pt;
+      }
+
+      .entry-meta, .talk-date {
+        text-align: left;
+      }
+
+      .talk-item {
+        flex-direction: column;
+        gap: 1.5pt;
+      }
+
+      .contact-divider, .motif {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="web-bar" aria-label="CV navigation">
+    <a href="https://chester-tan.com/">← chester-tan.com</a>
+    <div class="web-bar-actions">
+      <span id="theme-slot"></span>
+      <a class="btn-pdf" href="./CV.pdf" download>Download PDF</a>
+    </div>
+  </nav>
+
+  <main class="sheet">
+    <header class="cv-header">
+      <div class="header-top">
+        <div class="identity">
+          <h1>Chester Tan</h1>
+          <div class="subtitle">PhD Student · Machine Learning for Complex Networks · Julius-Maximilians-Universität Würzburg</div>
+        </div>
+
+        <svg class="motif" width="54" height="36" viewBox="0 0 58 44" fill="none" aria-hidden="true">
+          <line x1="8" y1="34" x2="22" y2="18" stroke="var(--motif-light)" stroke-width="1.15"/>
+          <line x1="8" y1="34" x2="29" y2="33" stroke="var(--motif-soft)" stroke-width="1"/>
+          <line x1="22" y1="18" x2="29" y2="33" stroke="var(--motif-mid)" stroke-width="1.15"/>
+          <line x1="22" y1="18" x2="39" y2="10" stroke="var(--motif-deep)" stroke-width="1.2"/>
+          <line x1="29" y1="33" x2="48" y2="23" stroke="var(--motif-mid)" stroke-width="1.15"/>
+          <line x1="39" y1="10" x2="48" y2="23" stroke="var(--motif-deep)" stroke-width="1.2"/>
+          <circle cx="8" cy="34" r="2.6" fill="var(--paper)" stroke="var(--motif-light)" stroke-width="1.2"/>
+          <circle cx="22" cy="18" r="3" fill="var(--sky-wash)" stroke="var(--motif-mid)" stroke-width="1.3"/>
+          <circle cx="29" cy="33" r="2.6" fill="var(--paper)" stroke="var(--motif-mid)" stroke-width="1.2"/>
+          <circle cx="39" cy="10" r="3.2" fill="var(--motif-deep)"/>
+          <circle cx="48" cy="23" r="2.8" fill="var(--motif-mid)"/>
+        </svg>
+      </div>
+
+      <div class="contact-bar">
+        <div class="contact-group">
+          <span class="contact-label">Email</span>
+          <a class="contact-email" href="mailto:mail@chester-tan.com">mail@chester-tan.com</a>
+          <span class="contact-sep">·</span>
+          <a class="contact-email" href="mailto:chester.tan@uni-wuerzburg.de">chester.tan@uni-wuerzburg.de</a>
+        </div>
+        <span class="contact-divider" aria-hidden="true"></span>
+        <div class="contact-group">
+          <span class="contact-label">Web</span>
+          <a class="contact-web" href="https://chester-tan.com">chester-tan.com</a>
+        </div>
+      </div>
+      <div class="header-rule" aria-hidden="true"></div>
+    </header>
+
+    <p class="profile">
+      Theoretical physics graduate from Imperial College London and PhD student in computer science with interdisciplinary research interests in machine learning, network science, complex systems, and physics.
+    </p>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">PhD in Computer Science · <span class="entry-org">Julius-Maximilians-Universität Würzburg (JMU)</span></span>
+          <span class="entry-meta">Jan 2022 – Expected Dec 2027</span>
+        </div>
+        <div class="entry-sub">Machine Learning for Complex Networks · Center for Artificial Intelligence and Data Science (CAIDAS) · Advisor: Ingo Scholtes</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Master in Science (MSci) in Physics with Theoretical Physics · <span class="entry-org">Imperial College London</span></span>
+          <span class="entry-meta">Oct 2016 – Jun 2020</span>
+        </div>
+        <div class="entry-sub">4-year integrated undergraduate and master's physics program with a focus on theoretical physics · Department of Physics</div>
+        <ul class="clean-list">
+          <li><strong>MSci Project</strong> (Centre for Complexity Science; supervised by Tim S. Evans): <em>Spacetime Random Geometric Graphs</em>. Developed a spacetime version of the Gilbert-disk random geometric graph using directed acyclic graphs (DAGs), directed percolation, and causal set theory (a discrete approach to quantum gravity); ran Monte Carlo simulations in up to 5+1 spacetime dimensions on Imperial's high-performance computing cluster.</li>
+          <li><strong>Coursework:</strong> Included high-energy physics experiments using C++ and <a href="https://root.cern/">ROOT (CERN)</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Publications &amp; Preprints</h2>
+
+      <div class="pub">
+        <div class="pub-top">
+          <span class="pub-title">The Map Equation Goes Neural: Mapping Network Flows with Graph Neural Networks</span>
+          <span class="venue-tag">NeurIPS 2024</span>
+        </div>
+        <div class="pub-authors">Christopher Blöcker, <strong>Chester Tan</strong>, and Ingo Scholtes</div>
+        <div class="pub-venue-line">
+          <em>Advances in Neural Information Processing Systems 37 (NeurIPS 2024)</em>, 17428–17456.
+          <span class="pub-links">[<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/1f59562caae05e6aae0ffd1145bea5da-Abstract-Conference.html">Paper</a>] [<a href="https://arxiv.org/abs/2310.01144">arXiv:2310.01144</a>] [<a href="https://github.com/chrisbloecker/neuromap">Code</a>]</span>
+        </div>
+        <p class="pub-summary">
+          Introduces Neuromap, a differentiable tensor formulation of the <span class="nw">information-theoretic</span> map equation that extends <span class="nw">end-to-end</span> graph neural network (GNN) clustering to directed graphs while incorporating node features. Inspired by Deep Modularity Networks (DMoN), it automatically infers cluster counts up to a chosen upper bound via minimum description length without auxiliary regularization and supports soft, overlapping assignments.
+        </p>
+        <p class="pub-role">
+          <span class="role-label">Contribution:</span> Proposed the approach, developed its first formulation and the sparse operations for scaling to <span class="nw">real-world</span> networks, and designed the experiments on <span class="nw">real-world</span> networks.
+        </p>
+      </div>
+
+      <div class="pub">
+        <div class="pub-top">
+          <span class="pub-title">Can Graph Learning Learn Circuits?</span>
+          <span class="venue-tag">LoG 2026 · Oral</span>
+        </div>
+        <div class="pub-authors"><strong>Chester Tan</strong>*, Moritz Lampert*, Courtney Maynard*, Ankit Ramakrishnan, Tina Eliassi-Rad†, and Ingo Scholtes†</div>
+        <div class="pub-venue-line">
+          <em>Learning on Graphs Conference (LoG 2026)</em>, Extended Abstract Track (Oral, Boston).
+          <span class="pub-links">[<a href="https://arxiv.org/abs/2608.08536">arXiv:2608.08536</a>] [<a href="https://github.com/graph-learning-circuits/graph-learning-circuits">Code</a>]</span>
+        </div>
+        <p class="pub-summary">
+          Joint work with Northeastern University framing transformer circuit localization as graph learning over computation graphs. Unlike standard <span class="nw">per-model-task</span> search methods, trains GNNs to generalize to unseen <span class="nw">model-task</span> pairs on <span class="nw">semi-synthetic</span> transformer benchmarks with known <span class="nw">ground-truth</span> circuits (InterpBench, extended with additional synthetic compiled transformer tasks).
+        </p>
+        <p class="pub-role">
+          <span class="role-label">Contribution:</span> Proposed applying GNNs to circuit localization using InterpBench for supervised cross-model-task evaluation, designed the Graph Circuit Learning framework, set up the experiments and dataset splits, and ran all evaluations.
+        </p>
+      </div>
+
+      <div class="pub">
+        <div class="pub-top">
+          <span class="pub-title">Learning Neural Operator Surrogates for the Black Hole Accretion Code</span>
+          <span class="venue-tag">arXiv 2026</span>
+        </div>
+        <div class="pub-authors">Matthias Nägele*, Cedric Bös*, <strong>Chester Tan</strong>, Christian M. Fromm, Ingo Scholtes, and Karl Mannheim</div>
+        <div class="pub-venue-line">
+          <em>arXiv preprint</em>, April 2026.
+          <span class="pub-links">[<a href="https://arxiv.org/abs/2604.25985">arXiv:2604.25985</a>]</span>
+        </div>
+        <p class="pub-summary">
+          Investigates two neural operator surrogates for relativistic astrophysics simulations: a physics-informed Fourier Neural Operator for special-relativistic resistive magnetohydrodynamics (recovering plasmoid formation at unsupervised intermediate time steps) and a linear-attention Transformer Neural Operator operating directly on native Adaptive Mesh Refinement (AMR) grids for relativistic jets.
+        </p>
+        <p class="pub-role">
+          <span class="role-label">Contribution:</span> Introduced the collaboration to neural operators, acted as primary <span class="nw">day-to-day</span> supervisor for Cedric Bös on the AMR operator, and served informally as secondary advisor to Matthias Nägele, advising the <span class="nw">physics-informed</span> neural operator direction to align both tracks.
+        </p>
+      </div>
+
+      <p class="footnote">* Equal first-author contribution; † Equal senior-author contribution.</p>
+    </section>
+
+    <section class="print-page-start">
+      <h2>Employment &amp; Research Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">PhD Student · <span class="entry-org">Chair of Machine Learning for Complex Networks, CAIDAS, JMU</span></span>
+          <span class="entry-meta">Jan 2022 – Present</span>
+        </div>
+        <p class="entry-body">
+          Ongoing research explores foundation models and architectures as surrogates for computational astrophysics, network science and graph learning methods for mechanistic interpretability, and improving <span class="nw">higher-order</span> models of temporal networks.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Research Assistant · <span class="entry-org">Department of Psychology, National University of Singapore</span></span>
+          <span class="entry-meta">Jul 2021 – Dec 2021</span>
+        </div>
+        <p class="entry-body">
+          With Cynthia S. Q. Siew and Jazton Chern on <a href="https://singlishwords.nus.edu.sg">The Small World of Singlish Words</a>, a <span class="nw">Singapore-English</span> (Singlish) spin on the <a href="https://smallworldofwords.org/en/project">Small World of Words</a> project to collect and study <span class="nw">free-association</span> data for Singlish.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Academic Visitor · <span class="entry-org">Centre for Complexity Science, Imperial College London</span></span>
+          <span class="entry-meta">May 2020 – Aug 2021</span>
+        </div>
+        <p class="entry-body">
+          With Max Falkenberg. Studied how hidden networks affect the temporal evolution of observed networks and developed a framework to extract hidden networks from observed data, with transdisciplinary applications including the analysis of social networks. Involved analytical and numerical studies, and development, of both established and novel network growth models.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Junior Data Engineer · <span class="entry-org">Partners Group</span></span>
+          <span class="entry-meta">Dec 2020 – May 2021</span>
+        </div>
+        <p class="entry-body">
+          Developed and maintained automated data analysis and reporting applications in Java and <span class="nw">T-SQL</span>.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Summer Research Project · <span class="entry-org">Centre for Complexity Science, Imperial College London</span></span>
+          <span class="entry-meta">Jul 2019 – Aug 2019</span>
+        </div>
+        <p class="entry-body">
+          Undergraduate Research Opportunities Programme (UROP). Joint work with Girish S Vishwa, supervised by Kim Christensen and Max Falkenberg. Studied bond and surface percolation in cellular automata models of atrial fibrillation. Generated Monte Carlo percolation simulations and analyzed their scaling, facilitating classification into known universality classes and providing justification for a range of established analysis techniques in the literature.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Tactical Control Officer (Lieutenant, Air Defence) · <span class="entry-org">Republic of Singapore Air Force</span></span>
+          <span class="entry-meta">Feb 2014 – Dec 2015</span>
+        </div>
+        <p class="entry-body">
+          11 months in Officer Cadet School, commissioned as a Ground Based Air Defence Air Warfare Officer, then 11 months as a Tactical Control Officer on active duty operating the Raytheon <span class="nw">I-Hawk</span> <span class="nw">surface-to-air</span> missile system. Planned and led exercises as first- or <span class="nw">second-in-command</span> and led chemical defense training for my flight (platoon). Designed an <span class="nw">aircraft-engagement</span> Microsoft Excel Visual Basic for Applications (VBA) workbook for efficient, accurate exercise evaluation, incorporating Vincenty's solutions on a WGS 84 ellipsoid, missile proportional navigation, and radar atmospheric refraction.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Talks, Workshops &amp; Academic Service</h2>
+
+      <ul class="talk-list">
+        <li class="talk-item">
+          <span class="talk-desc"><strong>LoG 2026 (Boston)</strong> — Oral: <em>Can Graph Learning Learn Circuits?</em></span>
+          <span class="talk-date">Nov 2026</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>International School and Conference on Network Science (NetSci 2026, Boston)</strong> — Co-organizer, <a href="https://hons-web.github.io/online/">Higher-Order Network Science (HONS 2026)</a> satellite workshop; Poster: <em>Using Spatial Networks to Encode the Geometry of Deep Learning-based Black Hole Accretion Simulations</em>.</span>
+          <span class="talk-date">Jun 2026</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>Complexity, Topology and Dynamics in Quantum Matter (ctd.qmat) Early-Career Retreat (Zwickau)</strong> — Invited instructor: <em>AI Applications in Science</em>, a 2.5-hour hands-on workshop on machine learning and AI tools for condensed-matter physicists.</span>
+          <span class="talk-date">Feb 2026</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>NetSci 2025 (Maastricht)</strong> — Talk: <em>Unifying higher-order sequence models with simplicial complexes, cell complexes, and hypergraphs. De Bruijn graphs as combinatorial complexes and their topological neural networks</em>.</span>
+          <span class="talk-date">Jun 2025</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>LoG 2024 Local Meetup (Aachen)</strong> — Talk: <em>A Semi-Supervised Clustering Approach For Graph Learning with Neural Networks</em>.</span>
+          <span class="talk-date">Nov 2024</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>LoG 2023 Local Meetup (Munich-Garching)</strong> — Talk and poster: <em>The Map Equation Goes Neural</em>.</span>
+          <span class="talk-date">Dec 2023</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>NetSci 2023 (Vienna)</strong> — Talk: <em>Spacetime Random Geometric Graph Neural Networks</em>; Poster: <em>Clustering in the d'Alembertian Eigenspace of Temporal Networks</em>.</span>
+          <span class="talk-date">Jul 2023</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>Dagstuhl Seminar 21352</strong> (<em>Higher-Order Graph Models: From Theoretical Foundations to Machine Learning</em>) — Participant, <a href="https://drops.dagstuhl.de/entities/document/10.4230/DagRep.11.7.139">report</a> editorial contributor, and first author of the working group report <em>Visualisation and Interpretability of Higher-Order Networks</em> (with Daniel Edler, Anton Eriksson, David F. Gleich, and Lisi Qarkaxhija).</span>
+          <span class="talk-date">Aug–Sep 2021</span>
+        </li>
+        <li class="talk-item">
+          <span class="talk-desc"><strong>NetSci 2020 (Online)</strong> — Talk: <em>Percolation and Paths in Novel Spacetime Random Geometric Graphs</em>.</span>
+          <span class="talk-date">Sep 2020</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Supervision &amp; Teaching</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Master's Thesis Supervision (Day-to-Day) · <span class="entry-org">JMU</span></span>
+          <span class="entry-meta">2025 – 2026</span>
+        </div>
+        <p class="entry-body">
+          Primary day-to-day supervisor for Cedric Bös's master's thesis on AMR neural operators for relativistic astrophysics; met weekly on modeling and implementation problems, leading to our NetSci 2026 poster and <a href="https://arxiv.org/abs/2604.25985"><code>arXiv:2604.25985</code></a>.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Teaching Assistant &amp; Substitute Lecturer · <span class="entry-org">JMU</span></span>
+          <span class="entry-meta">Jan 2022 – Present</span>
+        </div>
+        <p class="entry-body">
+          Assist the Chair of Machine Learning for Complex Networks with lecture and tutorial material, weekly exercise sessions, and grading of assignments and exams across <em>Machine Learning for Complex Networks</em> (5 terms; also substitute lecturer), <em>Statistical Network Analysis</em> (4 terms), and <em>KIDS Lab 1</em> (introductory Artificial Intelligence and Data Science lab course).
+        </p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
